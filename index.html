@@ -27,28 +27,18 @@ body{
 
 .wrap{max-width:460px;margin:0 auto;padding:0 16px}
 header{text-align:center;padding:122px 4px 16px}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.1em;color:#b2547a;
-  background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.95);padding:5px 12px;border-radius:999px;
-  box-shadow:0 4px 14px rgba(233,132,168,.18)}
 h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter-spacing:.02em;
   text-shadow:0 2px 0 rgba(255,255,255,.75)}
-.sub{margin:0;font-size:13px;color:#9a5f77}
-.sub b{color:#d14a7c}
-
-.counter{display:flex;justify-content:center;margin:14px 0 10px}
-.counter span{font-size:12.5px;color:#a05a76;background:rgba(255,255,255,.7);border:1px dashed #f3b6cc;
-  padding:4px 14px;border-radius:999px}
-.counter b{color:#e24f86;font-size:14px}
 
 .list{display:flex;flex-direction:column;gap:10px;padding-bottom:118px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-width:0;text-align:left;padding:12px 14px;border-radius:18px;
   border:1.5px solid rgba(255,255,255,.95);background:var(--card);color:inherit;font:inherit;cursor:pointer;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:0 6px 18px rgba(214,120,155,.15);transition:transform .14s ease,background .2s,border-color .2s,box-shadow .2s}
 .opt:active{transform:scale(.985)}
 .opt .emoji{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
   font-size:20px;background:linear-gradient(145deg,#ffe6f0,#ffd2e3)}
-.opt .name{font-size:16px;font-weight:700;color:#5b3442;line-height:1.3;letter-spacing:.01em}
+.opt .name{font-size:16px;font-weight:700;color:#5b3442;line-height:1.3;letter-spacing:.01em;flex:none}
 .opt .tick{margin-left:auto;width:22px;height:22px;border-radius:50%;flex:none;border:2px solid #f0b8cb;
   position:relative;transition:.2s;background:rgba(255,255,255,.6)}
 .opt[aria-pressed="true"]{background:linear-gradient(135deg,rgba(255,238,246,.97),rgba(255,222,235,.95));
@@ -58,6 +48,13 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
   justify-content:center;color:#fff;font-size:13px;font-weight:700}
 .opt[aria-pressed="true"] .name{color:#b83a68}
 
+.opt.custom{cursor:text}
+.opt.custom .custom-input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;
+  font-weight:600;color:#5b3442;padding:4px 2px;border-bottom:1.5px dashed #f2b4c9;border-radius:0}
+.opt.custom .custom-input::placeholder{color:#c9a3b2;font-weight:400}
+.opt.custom[aria-pressed="true"] .custom-input{border-bottom-color:#ff8fb3}
+.opt.custom .custom-input:disabled{opacity:.45}
+
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(255,240,246,0) 0%,rgba(255,238,245,.88) 38%,rgba(255,235,243,.97) 100%)}
 .cta{display:block;width:100%;max-width:428px;margin:0 auto;border:0;border-radius:999px;padding:15px 18px;
@@ -65,7 +62,6 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
   background:linear-gradient(135deg,#ff9dbe,#f75c8f);box-shadow:0 10px 24px rgba(241,96,141,.4);transition:.2s}
 .cta:active{transform:scale(.985)}
 .cta:disabled{background:#efc3d4;box-shadow:none;cursor:not-allowed;color:#ffffff;}
-.foot{text-align:center;font-size:11px;color:#b58a9b;padding:2px 0 4px}
 
 .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:22px;
   background:rgba(90,45,62,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -75,12 +71,9 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
   background:linear-gradient(180deg,#fff8fc,#ffe8f2);border:1px solid #ffd6e6;
   box-shadow:0 24px 60px rgba(120,40,70,.35);animation:pop .22s ease}
 @keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:scale(1);opacity:1}}
-.sheet .cat{font-size:40px;line-height:1}
-.sheet h2{margin:6px 0 2px;font-size:20px;color:#ad3a65}
-.sheet .hint{margin:4px 0 13px;font-size:12.5px;color:#a56a81}
 .chosen{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
 .chosen li{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#fff;border-radius:14px;
-  border:1px solid #ffdfea;font-size:15px;font-weight:700;color:#5b3442}
+  border:1px solid #ffdfea;font-size:15px;font-weight:700;color:#5b3442;word-break:break-all}
 .chosen li .no{width:22px;height:22px;flex:none;border-radius:50%;background:#ffd7e6;color:#c3476f;
   font-size:12px;display:flex;align-items:center;justify-content:center}
 .btns{display:flex;flex-direction:column;gap:9px}
@@ -104,7 +97,6 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
     <h1>小布点的小胃袋</h1>
   </header>
 
-
   <main class="list" id="list" aria-label="好吃的清单"></main>
 </div>
 
@@ -112,7 +104,7 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
   <button class="cta" id="submitBtn" disabled>选好了</button>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet">
     <ul class="chosen" id="chosenList"></ul>
     <div class="btns">
@@ -140,12 +132,15 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
     {name:"烧烤",           emoji:"🍖"}
   ];
   var chosen = [];            // 保存下标，顺序 = 勾选顺序（最多 3）
+  var customText = '';        // 我想吃
   var list = document.getElementById('list');
   var submitBtn = document.getElementById('submitBtn');
   var modal = document.getElementById('modal');
   var chosenList = document.getElementById('chosenList');
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
+  var customRow = null;
+  var customInput = null;
 
   function toast(msg){
     toastEl.textContent = msg;
@@ -154,7 +149,7 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
   }
 
-  // 生成 8 张选项卡片
+  // 10 家店
   foods.forEach(function(f, i){
     var b = document.createElement('button');
     b.type = 'button';
@@ -168,12 +163,43 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
     list.appendChild(b);
   });
 
+  // 我想吃 + 输入框
+  customRow = document.createElement('div');
+  customRow.className = 'opt custom';
+  customRow.setAttribute('aria-pressed', 'false');
+  customRow.innerHTML = '<span class="emoji" aria-hidden="true">🍰</span>' +
+    '<span class="name">我想吃</span>' +
+    '<input class="custom-input" id="customInput" type="text" maxlength="24" autocomplete="off">';
+  list.appendChild(customRow);
+  customInput = document.getElementById('customInput');
+
+  customRow.addEventListener('click', function(e){
+    if (e.target !== customInput) customInput.focus();
+  });
+  customInput.addEventListener('input', function(){
+    var v = this.value;
+    if (v.trim() && !customText.trim() && chosen.length >= MAX){
+      this.value = customText;
+      toast('最多选 3 个');
+      return;
+    }
+    customText = v;
+    render();
+  });
+  customInput.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') this.blur();
+  });
+
+  function total(){
+    return chosen.length + (customText.trim() ? 1 : 0);
+  }
+
   function toggle(i){
     var pos = chosen.indexOf(i);
     if (pos > -1){
       chosen.splice(pos, 1);
     } else {
-      if (chosen.length >= MAX){
+      if (total() >= MAX){
         toast('最多选 3 个');
         return;
       }
@@ -183,30 +209,42 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
   }
 
   function render(){
-    var btns = list.querySelectorAll('.opt');
+    var btns = list.querySelectorAll('.opt[data-i]');
     for (var k = 0; k < btns.length; k++){
-      var on = chosen.indexOf(k) > -1;
-      btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[k].setAttribute('aria-pressed', chosen.indexOf(k) > -1 ? 'true' : 'false');
     }
-    submitBtn.disabled = (chosen.length === 0);
+    customRow.setAttribute('aria-pressed', customText.trim() ? 'true' : 'false');
+    customInput.disabled = chosen.length >= MAX;
+    submitBtn.disabled = total() === 0;
   }
 
   function chosenNames(){
     return chosen.map(function(i){ return foods[i].name; });
   }
 
+  function addItem(no, text){
+    var li = document.createElement('li');
+    var n = document.createElement('span');
+    n.className = 'no';
+    n.textContent = no;
+    li.appendChild(n);
+    li.appendChild(document.createTextNode(text));
+    chosenList.appendChild(li);
+  }
+
   function openModal(){
     chosenList.innerHTML = '';
     chosen.forEach(function(i, k){
-      var li = document.createElement('li');
-      li.innerHTML = '<span class="no">' + (k + 1) + '</span>' + foods[i].emoji + ' ' + foods[i].name;
-      chosenList.appendChild(li);
+      addItem(k + 1, foods[i].emoji + ' ' + foods[i].name);
     });
+    if (customText.trim()){
+      addItem(chosen.length + 1, '我想吃：' + customText.trim());
+    }
     modal.classList.add('show');
   }
 
   submitBtn.addEventListener('click', function(){
-    if (!chosen.length) return;
+    if (!total()) return;
     openModal();
   });
 
@@ -219,9 +257,11 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
 
   var copyBtn = document.getElementById('copyBtn');
   copyBtn.addEventListener('click', function(){
-    var n = chosen.length;
-    var text = '小布点的小胃袋\n' +
-      chosenNames().map(function(nm, k){ return (k + 1) + '. ' + nm; }).join('\n');
+    var lines = chosenNames().map(function(nm, k){ return (k + 1) + '. ' + nm; });
+    if (customText.trim()){
+      lines.push((lines.length + 1) + '. 我想吃：' + customText.trim());
+    }
+    var text = '小布点的小胃袋\n' + lines.join('\n');
     function done(ok){
       if (ok){
         toast('已复制');
