@@ -55,13 +55,6 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
 .opt.custom[aria-pressed="true"] .custom-input{border-bottom-color:#ff8fb3}
 .opt.custom .custom-input:disabled{opacity:.45}
 
-.pepe-divider{display:flex;align-items:center;gap:12px;padding:2px 6px;margin:-2px 0}
-.pepe-divider .pline{flex:1;height:1.5px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95))}
-.pepe-divider .pline.r{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
-.pepe-divider svg{width:58px;height:58px;flex:none;filter:drop-shadow(0 4px 8px rgba(220,110,150,.35));
-  animation:pepeBob 2.8s ease-in-out infinite}
-@keyframes pepeBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
-
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(255,240,246,0) 0%,rgba(255,238,245,.88) 38%,rgba(255,235,243,.97) 100%)}
 .cta{display:block;width:100%;max-width:428px;margin:0 auto;border:0;border-radius:999px;padding:15px 18px;
@@ -132,6 +125,7 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
     {name:"小郑板面",       emoji:"🍜"},
     {name:"烫面米线",       emoji:"🍥"},
     {name:"恒大夜市小吃街", emoji:"🍢"},
+    {name:"小佩佩",         emoji:"🍽️"},
     {name:"花甲炒鸡大排档", emoji:"🦪"},
     {name:"烤鱼说 · 烤鱼火锅",   emoji:"🐟"},
     {name:"新珠城鱼坊 · 炖鱼火锅", emoji:"🐠"},
@@ -168,28 +162,6 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
                   '<span class="tick" aria-hidden="true"></span>';
     b.addEventListener('click', function(){ toggle(i); });
     list.appendChild(b);
-    if (i === 4){
-      var dv = document.createElement('div');
-      dv.className = 'pepe-divider';
-      dv.setAttribute('aria-hidden', 'true');
-      dv.innerHTML = '<span class="pline"></span>' +
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M17 26 L13 10 Q12.5 7 16 8 L27 17 Z" fill="#ff9fbe" stroke="#e57fa1" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<path d="M47 26 L51 10 Q51.5 7 48 8 L37 17 Z" fill="#ff9fbe" stroke="#e57fa1" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<ellipse cx="32" cy="36" rx="21" ry="18" fill="#ffc2d6" stroke="#e57fa1" stroke-width="1.6"/>' +
-          '<circle cx="18.5" cy="40" r="3.6" fill="#ff8fb0" opacity=".55"/>' +
-          '<circle cx="45.5" cy="40" r="3.6" fill="#ff8fb0" opacity=".55"/>' +
-          '<circle cx="24.5" cy="32" r="2.4" fill="#5b3442"/>' +
-          '<circle cx="39.5" cy="32" r="2.4" fill="#5b3442"/>' +
-          '<circle cx="23.7" cy="31.2" r="0.8" fill="#fff"/>' +
-          '<circle cx="38.7" cy="31.2" r="0.8" fill="#fff"/>' +
-          '<ellipse cx="32" cy="41" rx="9.5" ry="7" fill="#ff9fbe" stroke="#e57fa1" stroke-width="1.4"/>' +
-          '<ellipse cx="28.6" cy="41" rx="1.4" ry="2.3" fill="#d8608c"/>' +
-          '<ellipse cx="35.4" cy="41" rx="1.4" ry="2.3" fill="#d8608c"/>' +
-        '</svg>' +
-        '<span class="pline r"></span>';
-      list.appendChild(dv);
-    }
   });
 
   // 我想吃 + 输入框
