@@ -177,21 +177,15 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
     if (e.target !== customInput) customInput.focus();
   });
   customInput.addEventListener('input', function(){
-    var v = this.value;
-    if (v.trim() && !customText.trim() && chosen.length >= MAX){
-      this.value = customText;
-      toast('最多选 3 个');
-      return;
-    }
-    customText = v;
+    customText = this.value;
     render();
   });
   customInput.addEventListener('keydown', function(e){
     if (e.key === 'Enter') this.blur();
   });
 
-  function total(){
-    return chosen.length + (customText.trim() ? 1 : 0);
+  function canSubmit(){
+    return chosen.length > 0 || !!customText.trim();
   }
 
   function toggle(i){
@@ -199,7 +193,7 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
     if (pos > -1){
       chosen.splice(pos, 1);
     } else {
-      if (total() >= MAX){
+      if (chosen.length >= MAX){
         toast('最多选 3 个');
         return;
       }
@@ -214,8 +208,7 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
       btns[k].setAttribute('aria-pressed', chosen.indexOf(k) > -1 ? 'true' : 'false');
     }
     customRow.setAttribute('aria-pressed', customText.trim() ? 'true' : 'false');
-    customInput.disabled = chosen.length >= MAX;
-    submitBtn.disabled = total() === 0;
+    submitBtn.disabled = !canSubmit();
   }
 
   function chosenNames(){
@@ -238,13 +231,13 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
       addItem(k + 1, foods[i].emoji + ' ' + foods[i].name);
     });
     if (customText.trim()){
-      addItem(chosen.length + 1, '我想吃：' + customText.trim());
+      addItem('＋', '我想吃：' + customText.trim());
     }
     modal.classList.add('show');
   }
 
   submitBtn.addEventListener('click', function(){
-    if (!total()) return;
+    if (!canSubmit()) return;
     openModal();
   });
 
@@ -259,7 +252,7 @@ h1{margin:0;font-size:26px;line-height:1.25;color:#ad3963;font-weight:800;letter
   copyBtn.addEventListener('click', function(){
     var lines = chosenNames().map(function(nm, k){ return (k + 1) + '. ' + nm; });
     if (customText.trim()){
-      lines.push((lines.length + 1) + '. 我想吃：' + customText.trim());
+      lines.push('我想吃：' + customText.trim());
     }
     var text = '小布点的小胃袋\n' + lines.join('\n');
     function done(ok){
